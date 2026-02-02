@@ -1,0 +1,89 @@
+# Experiment C: Failure Modes Analysis
+# Configuration for systematic analysis of retrieval method failures
+
+# Experiment metadata
+experiment:
+  name: "Failure Modes Analysis"
+  description: "Systematic analysis of why BM25, Dense, and Hybrid retrieval methods fail"
+  version: "1.0"
+
+# Data inputs (explicitly frozen)
+data:
+  # Query types from Experiment B
+  query_types_json: results/query_types.json
+  
+  # Relevance judgments
+  qrels_file: data/freshstack/qrels.tsv
+  
+  # Original queries for context
+  queries_jsonl: data/freshstack/queries.jsonl
+
+# Retrieval runs (no re-running)
+runs:
+  bm25: results/runs/freshstack_bm25.trec
+  dense: results/runs/freshstack_dense.trec
+  hybrid_rrf: results/runs/freshstack_hybrid_rrf.trec
+
+# Failure detection parameters
+failure_detection:
+  # Cutoff rank for "retrieval success"
+  # (retrieves ≥1 relevant doc in top-k)
+  top_k: 10
+  
+  # Failure categories to analyze
+  categories:
+    - dense_lt_bm25    # Dense < BM25
+    - bm25_lt_dense    # BM25 < Dense
+    - hybrid_lt_both   # Hybrid < both BM25 and Dense
+
+# Failure cause taxonomy (deterministic, rule-based)
+failure_causes:
+  ACR:
+    name: "Acronym / symbol mismatch"
+    description: "Query uses technical acronyms/symbols not matched by method"
+    patterns: ["jwt", "cuda", "cli", "api", "sdk", "flag", "backtick"]
+  
+  VER:
+    name: "Version / numeric literal"
+    description: "Query specifies software version not matched semantically"
+    patterns: ["version", "v\\d+", "\\d+\\.\\d+", "python", "java", "ubuntu"]
+  
+  LEX:
+    name: "Lexical precision required"
+    description: "Query requires exact API/method name matching"
+    patterns: ["method", "function", "class", "interface", "parameter"]
+  
+  SEM:
+    name: "Over-general semantic match"
+    description: "Method matches too-general documents instead of specific ones"
+    patterns: ["tutorial", "guide", "overview", "introduction", "basics"]
+  
+  AMB:
+    name: "Query ambiguity"
+    description: "Query has multiple possible interpretations"
+    patterns: ["how", "what", "when", "where"]
+  
+  FUS:
+    name: "Fusion dilution"
+    description: "Hybrid RRF combines results but dilutes strong individual rankings"
+    patterns: []
+
+# Output configuration
+output:
+  directory: results/failure_modes
+  
+  # Main output files
+  failure_cases_json: results/failure_modes/failure_cases.json
+  failure_summary_json: results/failure_modes/failure_summary.json
+  failure_examples_md: results/failure_modes/failure_examples.md
+  
+  # Examples per category in markdown
+  examples_per_category: 8
+
+# Logging
+logging:
+  level: INFO
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+
+# Random seed (for reproducibility if needed)
+seed: 42

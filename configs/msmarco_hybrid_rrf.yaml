@@ -1,0 +1,8 @@
+# Hybrid Retrieval Configuration - MS MARCO
+method: hybrid_rrf
+dataset: msmarco
+k: 100
+rrf_k: 60
+
+# Full run on all queries and documents
+# (limits removed for accurate evaluation)

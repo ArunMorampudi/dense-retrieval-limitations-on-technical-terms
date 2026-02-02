@@ -1,0 +1,21 @@
+# BM25 Configuration - MS MARCO Passage
+# Uses Pyserini + Lucene with disk-backed index (no RAM loading)
+# 
+# MS MARCO Passage: ~5.7M documents, ~101k dev queries
+# BM25 Index: disk-backed inverted index (~2-3GB)
+# 
+# Before running, build the index:
+#   python scripts/build_msmarco_lucene_index.py
+#
+method: bm25
+dataset: msmarco
+index_dir: indexes/msmarco_bm25
+k: 100
+
+# BM25 parameters (standard MS MARCO settings)
+bm25:
+  k1: 0.9
+  b: 0.4
+
+# Optional: queries path (defaults to data/msmarco/queries.jsonl)
+# queries_path: data/msmarco/queries.jsonl

@@ -1,0 +1,44 @@
+# Experiment B: Query-Type Robustness Analysis
+# Configuration for reproducible IR evaluation with query-type stratification
+
+# Data inputs
+data:
+  # Queries with query_id and text fields
+  queries_jsonl: data/freshstack/queries.jsonl
+  
+  # Relevance judgments in TREC format
+  qrels_file: data/freshstack/qrels.tsv
+
+# Retrieval runs (TREC format)
+# These must exist before running the experiment
+runs:
+  bm25: results/runs/freshstack_bm25.trec
+  dense: results/runs/freshstack_dense.trec
+  hybrid_rrf: results/runs/freshstack_hybrid_rrf.trec
+
+# Outputs
+output:
+  # Directory for all outputs
+  directory: results
+  
+  # Query type labels (mapping of query_id -> query_type)
+  query_types_json: results/query_types.json
+  
+  # Per-query-type metrics aggregated across all retrieval methods
+  robustness_analysis_json: results/robustness_analysis.json
+
+# Evaluation parameters
+evaluation:
+  # Cutoff values for metrics computation
+  k_values: [10, 100]
+  
+  # Metrics to compute: ndcg, mrr, recall
+  metrics: [ndcg, mrr, recall]
+
+# Random seed for reproducibility (if needed)
+seed: 42
+
+# Logging
+logging:
+  level: INFO
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"

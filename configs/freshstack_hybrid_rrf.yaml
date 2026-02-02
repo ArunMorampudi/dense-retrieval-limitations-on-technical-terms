@@ -1,0 +1,8 @@
+# Hybrid RRF Configuration
+method: hybrid_rrf
+dataset: freshstack
+bm25_run: results/runs/freshstack_bm25.trec
+dense_run: results/runs/freshstack_dense.trec
+k: 100
+rrf:
+  k: 60  # Standard RRF default parameter

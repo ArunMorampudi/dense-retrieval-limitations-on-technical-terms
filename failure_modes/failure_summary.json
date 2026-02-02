@@ -1,0 +1,71 @@
+{
+  "total_failures": 197,
+  "by_category": {
+    "bm25_lt_dense": {
+      "count": 62,
+      "breakdown_by_query_type": {
+        "acronym_symbol": 38,
+        "how_to": 17,
+        "version_numeric": 3,
+        "other": 1,
+        "conceptual": 3
+      },
+      "breakdown_by_failure_cause": {
+        "AMB": 48,
+        "SEM": 14
+      }
+    },
+    "dense_lt_bm25": {
+      "count": 132,
+      "breakdown_by_query_type": {
+        "version_numeric": 10,
+        "acronym_symbol": 77,
+        "how_to": 41,
+        "conceptual": 4
+      },
+      "breakdown_by_failure_cause": {
+        "VER": 28,
+        "ACR": 77,
+        "LEX": 19,
+        "AMB": 8
+      }
+    },
+    "hybrid_lt_both": {
+      "count": 3,
+      "breakdown_by_query_type": {
+        "conceptual": 1,
+        "acronym_symbol": 2
+      },
+      "breakdown_by_failure_cause": {
+        "FUS": 3
+      }
+    }
+  },
+  "by_query_type": {
+    "bm25_lt_dense": {
+      "acronym_symbol": 38,
+      "how_to": 17,
+      "version_numeric": 3,
+      "other": 1,
+      "conceptual": 3
+    },
+    "dense_lt_bm25": {
+      "version_numeric": 10,
+      "acronym_symbol": 77,
+      "how_to": 41,
+      "conceptual": 4
+    },
+    "hybrid_lt_both": {
+      "conceptual": 1,
+      "acronym_symbol": 2
+    }
+  },
+  "by_failure_cause": {
+    "AMB": 56,
+    "SEM": 14,
+    "VER": 28,
+    "ACR": 77,
+    "LEX": 19,
+    "FUS": 3
+  }
+}

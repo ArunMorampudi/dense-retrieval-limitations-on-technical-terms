@@ -1,0 +1,12 @@
+# BM25 Configuration
+method: bm25
+dataset: freshstack
+index_dir: indexes/freshstack_bm25
+k: 100
+
+# Full run on all queries and documents
+# (limits removed for accurate evaluation)
+
+bm25:
+  k1: 0.9
+  b: 0.4

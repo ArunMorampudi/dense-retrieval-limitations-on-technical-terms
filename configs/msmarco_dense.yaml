@@ -1,0 +1,10 @@
+# Dense Retrieval Configuration - MS MARCO
+method: dense
+dataset: msmarco
+model_name: sentence-transformers/all-MiniLM-L6-v2
+index_dir: indexes/msmarco_dense
+k: 100
+batch_size: 512  # Will be auto-increased to 256+ for GPU
+device: auto  # Auto-detect GPU, fallback to CPU
+
+# Full run on all queries and documents
